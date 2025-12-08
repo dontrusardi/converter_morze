@@ -11,7 +11,7 @@ func main() {
 
 	logger := log.New(os.Stdout, "http", log.LstdFlags)
 
-	srv := server.CreateRout(logger)
+	srv := server.NewServer(logger)
 
 	if err := srv.HTTPServer.ListenAndServe(); err != nil {
 		logger.Fatalf("could not listen on :8080 %v\n", err)

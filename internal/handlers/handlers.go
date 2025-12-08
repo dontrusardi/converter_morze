@@ -11,20 +11,12 @@ import (
 	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/service"
 )
 
-func ReturnHandler(res http.ResponseWriter, req *http.Request) {
+func ReturnHTML(res http.ResponseWriter, req *http.Request) {
 	
-	file, err := os.Open("index.html")
-	if err != nil {
-		http.Error(res, "error open file", http.StatusInternalServerError)
-		return
-	}
-	defer file.Close()
+	http.ServeFile(res, req, "./index.html")
 
-	res.Header().Set("Content-type", "text/html; charset=utf-8")
-	if _, err := io.Copy(res, file); err != nil {
-		http.Error(res, "error copy file", http.StatusInternalServerError)
-	}
 }
+
 
 func ConversionHandler(res http.ResponseWriter, req *http.Request) {
 	if err := req.ParseMultipartForm(10 << 20); err != nil {
@@ -76,14 +68,4 @@ func ConversionHandler(res http.ResponseWriter, req *http.Request) {
 		log.Println("error writing response:", err)
 	}
 
-}
-
-func main() {
-	http.HandleFunc("/", ReturnHandler)
-	http.HandleFunc("/upload", ConversionHandler)
-
-	err := http.ListenAndServe(":8080", nil)
-	if err != nil {
-		panic(err)
-	}
 }
